@@ -1,30 +1,44 @@
 # Midnight Hold’em
 
-달빛이 비치는 테이블에서 AI ‘루나’와 겨루는 1대1 노리밋 텍사스 홀덤입니다. 한국어로 플레이하며 가상 칩을 사용합니다.
+Heads-up no-limit Texas hold’em against Luna, an AI opponent, at a moonlit table. You both start with 2,000 play chips and the match ends when one of you has them all. The blinds rise every six hands and the moon fills with them; Luna watches how you play and grows bolder as the night goes on. Play chips only, no real money. Playable by touch or with mouse and keyboard.
 
-![Midnight Hold’em 플레이 화면](video/cover.jpg)
+![Midnight Hold’em: a showdown won with a flush](media/cover.jpg)
 
-[10초 플레이 영상](video/gameplay.mp4)
+## How to play
 
-## 실행
+- **Check / Call** passes or matches Luna’s bet. **Fold** gives up the hand.
+- **Bet / Raise**: pick an amount with the slider or with **Min**, **½ pot**, **Pot** and **All in**, then press the gold button.
+- The best five cards from your two and the five on the table win. Your current hand is named beside your seat. At a showdown the winning five cards light up, then the next hand is dealt by itself (or press **Next hand**).
+- Blinds start at 10/20 and rise every 6 hands: 15/30, 20/40, 30/60, 50/100, 80/160, 120/240, 200/400.
+- The list button in the top bar opens the score and the hand log (they sit beside the table in a wide window). **New match** is there too.
+- Keyboard: `F` fold, `C` check or call, `R` bet or raise, `←` `→` bet size, `1`–`4` presets, `Space` next hand, `H` help, `M` sound.
 
-저장소를 내려받아 압축을 푼 뒤 `game/index.html`을 브라우저로 엽니다. 데스크톱과 모바일에서 플레이할 수 있습니다.
+Your records (matches won, fastest win, biggest pot, best hand) and the sound setting are kept in the browser's `localStorage`.
 
-## 경기 규칙
+## Run it locally
 
-- 양쪽이 2,000칩으로 시작합니다. 상대 칩을 모두 가져오면 매치에서 승리합니다.
-- 핸드가 끝나면 바로 다음 핸드를 시작합니다. 직전 결과는 핸드 기록에서 확인할 수 있습니다.
-- 시작 블라인드는 10/20입니다. 6핸드마다 15/30, 20/40, 30/60, 50/100, 80/160, 120/240, 200/400 순서로 오릅니다.
-- 체크, 콜, 폴드, 베팅과 레이즈를 지원합니다. 슬라이더나 최소·½ 팟·올인 버튼으로 금액을 고르면 됩니다.
-- 쇼다운에서는 각자 카드 2장과 커뮤니티 카드 5장 중 가장 높은 5장으로 승부합니다. 족보와 키커가 모두 같으면 팟을 나눕니다.
-- 루나는 자기 카드와 공개 카드로 승률을 추정합니다. 팟 오즈와 콜 부담에 따라 베팅하고, 낮은 빈도로 블러프도 합니다.
+Open `game/index.html` in a browser, or serve the folder:
 
-## 파일 구성
+```
+cd game
+python3 -m http.server 8000 --bind 127.0.0.1
+```
 
-- `game/`에 브라우저가 실행하는 HTML, CSS, JavaScript가 있습니다. 빌드나 패키지 설치가 필요 없습니다.
-- `video/`에 16:9 커버 이미지와 H.264 MP4 플레이 영상이 있습니다.
-- `RECIPE.md`에 사용한 도구와 요청을 기록했습니다.
+## Files
 
-Forkomos에 등록할 때는 `game/`을 제공 폴더로 선택합니다. 버전을 배포하는 화면에서 `video/cover.jpg`와 `video/gameplay.mp4`를 지정할 수 있습니다.
+| Path | What it is |
+|---|---|
+| `game/` | The game: `index.html`, `style.css`, `poker.js` (rules, hand ranking, Luna), `game.js` (screen and input), `sound.js` (synthesized sound). No build step, no outside requests |
+| `media/cover.jpg` | The cover image, 1280×720 |
+| `media/gameplay.mp4` | A 12-second preview, H.264, 1280×720 |
+| `RECIPE.md` | How the game was made |
 
-이 프로젝트는 [Forkomos 스타터](https://github.com/HeewonChae/forkomos-starter)를 바탕으로 만들었습니다. [CC0 1.0 라이선스](LICENSE)가 적용됩니다.
+## Credits
+
+Midnight Hold’em was created by [01098711667a-hue](https://github.com/01098711667a-hue/midnight-holdem). This repository is a fork of that project that upgrades the game.
+
+## Forkomos
+
+This game is made for [Forkomos](http://heeon-macbookair.tail19d071.ts.net:3100/), a place to publish browser games made with AI tools, play them, and fork them. It was started from the [Forkomos starter template](https://github.com/HeewonChae/forkomos-starter), and the [creator docs](http://heeon-macbookair.tail19d071.ts.net:3100/docs) explain how to publish your own.
+
+Code, text and art are released under CC0 1.0 (see `LICENSE`).
