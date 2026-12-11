@@ -41,4 +41,4 @@ Midnight Hold’em was created by [01098711667a-hue](https://github.com/01098711
 
 This game is made for [Forkomos](http://heeon-macbookair.tail19d071.ts.net:3100/), a place to publish browser games made with AI tools, play them, and fork them. It was started from the [Forkomos starter template](https://github.com/HeewonChae/forkomos-starter), and the [creator docs](http://heeon-macbookair.tail19d071.ts.net:3100/docs) explain how to publish your own.
 
-Code, text and art are released under CC0 1.0 (see `LICENSE`).
+This version is released under the MIT License (see `LICENSE`). The original it was forked from is CC0 1.0.
